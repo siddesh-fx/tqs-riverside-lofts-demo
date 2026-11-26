@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d11" />
+    <meta name="description" content="An interactive riverside loft residence by THAT QUIET STUDIO." />
+    <title>Riverside Lofts — TQS Interactive Residences</title>
+    <script type="module" crossorigin src="/assets/index-C_doVayi.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Fe6vxjDz.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene-root"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="That Quiet Studio home"><span class="brand-mark">TQS</span><span><b>THAT QUIET STUDIO</b><small>INTERACTIVE RESIDENCES</small></span></a>
+        <div class="top-center"><span class="live-dot"></span> LIVE 3D EXPERIENCE <i></i> RIVERSIDE COLLECTION</div>
+        <div class="environment-controls">
+          <label class="time-control"><span id="time-label">20:00 · NIGHT</span><input id="time-of-day" type="range" min="0" max="24" step="0.25" value="12" aria-label="Time of day" /></label>
+          <button class="environment-button" id="mode-toggle" aria-pressed="false">☀ SET DAY</button>
+          <label class="weather-control"><span>WEATHER</span><select id="weather-select" aria-label="Weather mode"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="rain">Rain</option><option value="fog">Fog</option></select></label>
+          <button class="icon-button settings-button" id="settings-button" title="Movement settings" aria-label="Movement settings">⚙</button>
+          <button class="icon-button" id="sound-toggle" title="Toggle ambience">♫</button><button class="icon-button" id="fullscreen-toggle" title="Enter full screen" aria-label="Enter full screen">⛶</button>
+        </div>
+        <div class="movement-settings" id="movement-settings">
+          <div class="settings-heading"><span>MOVEMENT SETTINGS</span><button id="settings-close" type="button" aria-label="Close settings">×</button></div>
+          <label class="range-setting"><span>LOOK SENSITIVITY <b id="sensitivity-value">0.004</b></span><input id="look-sensitivity" type="range" min="0.001" max="0.012" step="0.001" value="0.004"/></label>
+          <label class="range-setting"><span>WALK SPEED <b id="speed-value">2.4</b></span><input id="walk-speed" type="range" min="0.8" max="5" step="0.1" value="2.4"/></label>
+          <p>WASD / arrows to move · Shift to sprint · drag to look</p>
+        </div>
+      </header>
+      <main class="hero-copy" id="hero-copy">
+        <div class="eyebrow"><span>01</span> THE RIVERSIDE COLLECTION</div>
+        <h1>Where the city<br/><em>slows down.</em></h1>
+        <p>A quieter kind of urban living.<br/>Explore every level, every home, every detail.</p>
+        <button class="primary-button" id="explore-button">EXPLORE RESIDENCES <span>↗</span></button>
+      </main>
+      <div class="scene-label"><span class="label-line"></span><span id="scene-label-text">RIVERSIDE LOFTS · EXTERIOR VIEW</span><span class="environment-status" id="environment-label">NIGHT · CLEAR</span></div>
+      <nav class="bottom-nav" aria-label="Scene controls">
+        <button class="nav-pill active" data-view="exterior"><span>◉</span> EXTERIOR</button>
+        <button class="nav-pill" data-view="river"><span>⌁</span> RIVER VIEW</button>
+        <button class="nav-pill" data-view="street"><span>⌗</span> STREET LEVEL</button>
+        <button class="nav-pill" data-view="top"><span>⌃</span> TOP VIEW</button>
+        <button class="nav-pill floor-directory-trigger" id="open-floor-directory"><span>▤</span> FLOORS</button>
+        <button class="nav-pill" id="walk-mode"><span>♙</span> WALK MODE</button><button class="nav-pill" id="tour-button"><span>◌</span> 360° TOUR</button>
+        <div class="nav-divider"></div>
+        <span class="drag-hint">WASD MOVE <b>·</b> DRAG TO LOOK <b>·</b> SHIFT SPRINT <b>·</b> SCROLL TO MOVE</span>
+      </nav>
+      <aside class="floor-panel" id="floor-panel">
+        <div class="panel-kicker">BUILDING DIRECTORY</div>
+        <div class="panel-title-row"><h2>Explore<br/><em>by floor.</em></h2><button class="close-button" id="close-floor" aria-label="Close floor directory">×</button></div>
+        <p class="panel-description">Select a level to reveal its residences.</p>
+        <div class="floor-list" id="floor-list"></div>
+        <div class="floor-apartment-list" id="floor-apartment-list" aria-live="polite">
+          <div class="floor-apartment-heading">SELECT A FLOOR TO SEE ITS APARTMENTS</div>
+        </div>
+        <div class="panel-foot"><span>8 LEVELS</span><span>32 RESIDENCES</span></div>
+      </aside>
+      <section class="home-popover" id="home-popover" aria-live="polite">
+        <div class="popover-image" id="popover-image"></div>
+        <div class="popover-info"><span class="mini-kicker" id="popover-kicker">RESIDENCE 04 · LEVEL 05</span><b id="popover-name">The River Suite</b><span id="popover-meta">2 BED · 1,180 SQ.FT.</span></div>
+        <span class="popover-arrow">↗</span>
+      </section>
+      <aside class="home-panel" id="home-panel">
+        <button class="close-button home-close" id="close-home" aria-label="Close residence details">×</button>
+        <div class="home-panel-scroll">
+          <div class="panel-kicker" id="detail-kicker">LEVEL 05 · RESIDENCE 04</div>
+          <h2 id="detail-title">The River<br/><em>Suite.</em></h2>
+          <p class="detail-subtitle" id="detail-subtitle">A considered space, framed by the water.</p>
+          <div class="detail-stats"><div><b id="detail-beds">02</b><span>BEDROOMS</span></div><div><b id="detail-area">1,180</b><span>SQ.FT.</span></div><div><b id="detail-baths">02</b><span>BATHS</span></div></div>
+          <div class="gallery-heading"><span>THE RESIDENCE</span><span>01 — 03</span></div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="layout-heading"><span>SPATIAL LAYOUT</span><span>ILLUSTRATIVE</span></div>
+          <div class="mini-floorplan" aria-label="Illustrative apartment floor plan">
+            <div class="plan-room plan-living">LIVING / DINING</div>
+            <div class="plan-room plan-kitchen">KITCHEN</div>
+            <div class="plan-room plan-bedroom">PRIMARY BED</div>
+            <div class="plan-room plan-bedroom-two">BEDROOM 02</div>
+            <div class="plan-room plan-bath">BATH</div>
+            <div class="plan-room plan-balcony">RIVER BALCONY</div>
+          </div>
+          <div class="detail-note"><span class="note-mark">✳</span><p>Designed for the rhythm of the river. Natural light, tactile finishes and room to breathe.</p></div>
+          <button class="primary-button interior-button" id="enter-interior">EXPLORE 3D INTERIOR <span>↗</span></button>
+          <section class="room-jumps" id="room-jumps" aria-label="Teleport to room">
+            <div class="layout-heading"><span>JUMP TO A ROOM</span><span>INSTANT VIEW</span></div>
+            <div class="room-jump-grid">
+              <button data-room="living">Living room <span>↗</span></button><button data-room="kitchen">Kitchen <span>↗</span></button>
+              <button data-room="bedroom">Bedroom <span>↗</span></button><button data-room="bathroom">Bathroom <span>↗</span></button>
+              <button data-room="balcony">Balcony <span>↗</span></button>
+            </div>
+            <p>Choose a room to teleport there. Use WASD to explore freely.</p>
+          </section>
+          <button class="outline-button" id="back-to-floors">BACK TO FLOOR PLAN <span>←</span></button>
+        </div>
+      </aside>
+      <div class="room-tour-bar" id="room-tour-bar" aria-label="Apartment room tour">
+        <div class="room-tour-heading"><span>APARTMENT TOUR</span><b id="room-tour-current">LIVING ROOM</b><button id="room-tour-exit" title="Return to residence view">×</button></div>
+        <div class="room-tour-buttons">
+          <button data-room="living">Living</button><button data-room="kitchen">Kitchen</button><button data-room="bedroom">Bedroom</button><button data-room="bathroom">Bathroom</button><button data-room="balcony">Balcony</button>
+        </div>
+      </div>
+      <aside class="destination-dock" id="destination-dock">
+        <div class="dock-heading"><span>EXPLORE THE LOCATION</span><button id="dock-collapse" aria-label="Collapse destinations">−</button></div>
+        <div class="dock-content" id="dock-content">
+          <div class="destination-search"><input id="destination-search" type="search" placeholder="Search a place or room…" autocomplete="off"/><button id="destination-mic" title="Start voice concierge" aria-label="Start voice concierge">🎙</button></div>
+          <div class="voice-status" id="voice-status">Voice is off · select the microphone to control the full TQS experience</div>
+          <div class="voice-guide" id="voice-guide">
+            <b>VOICE COMMANDS</b>
+            <span>“Take me to TQS School” · “Open TQS Mall”</span>
+            <span>“Show the airport” · “Go to the garden”</span>
+            <span>“Take me to the riverfront” · “Back to residences”</span>
+            <span>English voice navigation is limited to TQS destinations</span>
+          </div>
+          <div class="mini-map" aria-label="Interactive neighbourhood map">
+            <svg viewBox="0 0 220 132" role="img" aria-label="Schematic site map"><rect x="2" y="2" width="216" height="128" rx="5" fill="#18242a"/><path d="M0 24H220M0 102H220M28 0V132M190 0V132" stroke="#647176" stroke-width="5" opacity=".55"/><path d="M0 116C48 104 67 112 101 115S174 111 220 116" stroke="#4c7a83" stroke-width="20" fill="none" opacity=".8"/><rect x="78" y="39" width="63" height="38" rx="3" fill="#c2a47b" stroke="#f0dfc5"/><text x="109" y="61" text-anchor="middle" fill="#172027" font-size="8" font-weight="bold">RESIDENCES</text><path d="M28 25L190 25M28 88L190 88" stroke="#c0b6a3" stroke-width="2" stroke-dasharray="5 4"/></svg>
+            <button class="map-pin map-mall" data-destination="mall" title="Mall">M</button><button class="map-pin map-school" data-destination="school" title="School">S</button><button class="map-pin map-airport" data-destination="airport" title="Airport">A</button><button class="map-pin map-garden" data-destination="garden" title="Garden">G</button><button class="map-pin map-home" data-destination="residences" title="Residences">⌂</button>
+          </div>
+          <div class="dock-section-title">NEARBY AMENITIES</div>
+          <div class="destination-list" id="destination-list">
+            <button data-destination="mall"><span>01</span><b>TQS Mall</b><small>Shopping & dining</small><i>↗</i></button><button data-destination="school"><span>02</span><b>TQS School</b><small>Education</small><i>↗</i></button><button data-destination="airport"><span>03</span><b>TQS Airport</b><small>Air connectivity</small><i>↗</i></button><button data-destination="garden"><span>04</span><b>TQS Garden & Promenade</b><small>Outdoor recreation</small><i>↗</i></button><button data-destination="river"><span>05</span><b>TQS Riverfront Walk</b><small>Waterfront views</small><i>↗</i></button><button data-destination="residences"><span>06</span><b>TQS Residences</b><small>Building overview</small><i>↗</i></button>
+          </div><div class="dock-foot">SELECT A LABEL OR SAY A DESTINATION</div>
+        </div>
+      </aside>
+      <div class="floor-chip" id="floor-chip"><span class="chip-dot"></span><span id="floor-chip-text">LEVEL 05 SELECTED</span><button id="show-all-floors">VIEW ALL FLOORS ↗</button></div>
+      <div class="loading-screen" id="loading-screen"><div class="loader-brand"><span class="loader-logo">TQS</span><span>THAT QUIET STUDIO</span></div><div class="loader-title">A place to <em>belong.</em></div><div class="loader-track"><span></span></div><p id="loader-status">CRAFTING YOUR EXPERIENCE · RIVERSIDE COLLECTION</p><small>INTERACTIVE RESIDENCES · TQS</small></div>
+      <div class="toast" id="toast"></div>
+      <div class="walkthrough-indicator" id="walkthrough-indicator"><button id="tour-exit-button" type="button" aria-label="Exit 360 degree tour">EXIT TOUR <span>×</span></button></div>
+      <div class="fake-cursor" id="fake-cursor" aria-hidden="true"><span></span></div>
+      <footer class="footer"><span>© 2026 THAT QUIET STUDIO</span><span>DESIGNED TO BE EXPERIENCED.</span><span>VOICE · TQS DESTINATION CONCIERGE</span></footer>
+    </div>
+  </body>
+</html>
